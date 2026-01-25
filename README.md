@@ -3,8 +3,6 @@
 ## Project Overview
 This project analyzes household expenditure patterns from the **Philippine Statistics Authority (PSA) Family Income and Expenditure Survey (FIES) 2012** to predict whether households are located in **urban or rural** areas.
 
----
-
 ## Dataset
 
 - **Source:** Philippine Statistics Authority (PSA) – FIES 2012  
@@ -13,12 +11,8 @@ This project analyzes household expenditure patterns from the **Philippine Stati
 - **Response Rate:** 90.1%  
 - **Sampling Method:** Stratified multi-stage sampling from 2,835 Primary Sampling Units (PSUs)  
 
----
-
 ## Objective
 Build classification models to predict **Urban/Rural (URB)** classification based on household expenditure patterns across various categories.
-
----
 
 ## Features Used
 The model uses **11 household expenditure categories**:
@@ -35,8 +29,6 @@ The model uses **11 household expenditure categories**:
 - **T_EDUCATION:** Education  
 - **T_MISCELLANEOUS:** Miscellaneous goods and services  
 
----
-
 ## Key Findings
 
 - Urban households consistently spend more across all expenditure categories  
@@ -44,7 +36,6 @@ The model uses **11 household expenditure categories**:
 - All expenditure features are right-skewed; log transformation was applied for normalization  
 - Rural households are more prevalent in the dataset, resulting in class imbalance  
 
----
 
 ## Models Implemented
 
@@ -58,7 +49,6 @@ The model uses **11 household expenditure categories**:
 - max_iter: `300`  
 - penalty: `l2`  
 
----
 
 ### 2. Neural Network
 - **Initial Accuracy:** 61.63%  
@@ -70,7 +60,6 @@ The model uses **11 household expenditure categories**:
 - L2 regularization: `0.000546`  
 - Dropout: `0.1`  
 
----
 
 ### 3. Decision Tree Classifier
 - **Initial Accuracy:** 71.97%  
@@ -81,7 +70,6 @@ The model uses **11 household expenditure categories**:
 - max_leaf_nodes: `30`  
 - min_samples_split: `0.01`  
 
----
 
 ## Methodology
 
@@ -93,7 +81,6 @@ The model uses **11 household expenditure categories**:
   - Keras Tuner for Neural Network  
 - **Cross-Validation:** 5-fold stratified cross-validation  
 
----
 
 ## Requirements
 
@@ -109,32 +96,9 @@ The model uses **11 household expenditure categories**:
 - `imblearn`  
 - `graphviz`  
 
----
-
-## Usage
-
-1. Mount Google Drive (if using Google Colab)  
-2. Load the FIES 2012 dataset  
-3. Run data preprocessing and exploratory data analysis  
-4. Train models with initial hyperparameters  
-5. Perform hyperparameter tuning  
-6. Evaluate model performance  
-
----
 
 ## Results Summary
 All three models achieved approximately **72% accuracy** after tuning, with **Neural Networks** showing the most significant improvement (**+9.89%**) from the initial configuration. The results indicate that household expenditure patterns have **moderate predictive power** for determining urban or rural classification.
-
----
-
-## Limitations
-
-- Dataset is a sample (40,171 rows) of the full survey (21.4 million families)  
-- Logistic Regression assumes linear relationships and may not capture complex patterns  
-- Class imbalance favors rural households  
-- Other factors such as income and demographics likely influence expenditure beyond location  
-
----
 
 ## Insights
 
